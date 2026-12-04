@@ -22,13 +22,19 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// A user's profile, as the backend's user service returns it.
 type UserInfoResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        string                 `protobuf:"bytes,1,opt,name=userId,proto3" json:"userId,omitempty"`
-	Role          auth.Role              `protobuf:"varint,2,opt,name=role,proto3,enum=auth.Role" json:"role,omitempty"`
-	Status        auth.AccountStatus     `protobuf:"varint,3,opt,name=status,proto3,enum=auth.AccountStatus" json:"status,omitempty"`
-	Nickname      string                 `protobuf:"bytes,4,opt,name=nickname,proto3" json:"nickname,omitempty"`
-	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The user's id (a UUID).
+	UserId string `protobuf:"bytes,1,opt,name=userId,proto3" json:"userId,omitempty"`
+	// The user's role.
+	Role auth.Role `protobuf:"varint,2,opt,name=role,proto3,enum=auth.Role" json:"role,omitempty"`
+	// The account's state.
+	Status auth.AccountStatus `protobuf:"varint,3,opt,name=status,proto3,enum=auth.AccountStatus" json:"status,omitempty"`
+	// The display name the user chose; may be empty.
+	Nickname string `protobuf:"bytes,4,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	// The user's email address; may be empty.
+	Email         string `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -98,13 +104,18 @@ func (x *UserInfoResponse) GetEmail() string {
 	return ""
 }
 
+// A new user account. It always gets the user role: the one admin is made by
+// `backend create-admin`, never through the API.
 type CreateUserRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
-	Role          auth.Role              `protobuf:"varint,3,opt,name=role,proto3,enum=auth.Role" json:"role,omitempty"`
-	Nickname      string                 `protobuf:"bytes,4,opt,name=nickname,proto3" json:"nickname,omitempty"`
-	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unique login name, 3 to 64 characters.
+	Username string `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	// Plain-text password, 8 to 72 bytes; the backend stores only a hash.
+	Password string `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	// Optional display name, up to 64 characters.
+	Nickname string `protobuf:"bytes,4,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	// Optional email address, up to 128 characters.
+	Email         string `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -153,13 +164,6 @@ func (x *CreateUserRequest) GetPassword() string {
 	return ""
 }
 
-func (x *CreateUserRequest) GetRole() auth.Role {
-	if x != nil {
-		return x.Role
-	}
-	return auth.Role(0)
-}
-
 func (x *CreateUserRequest) GetNickname() string {
 	if x != nil {
 		return x.Nickname
@@ -185,14 +189,12 @@ const file_proto_template7_user_v1_proto_rawDesc = "" +
 	".auth.roleR\x04role\x12+\n" +
 	"\x06status\x18\x03 \x01(\x0e2\x13.auth.accountStatusR\x06status\x12\x1a\n" +
 	"\bnickname\x18\x04 \x01(\tR\bnickname\x12\x14\n" +
-	"\x05email\x18\x05 \x01(\tR\x05email\"\x9d\x01\n" +
+	"\x05email\x18\x05 \x01(\tR\x05email\"\x89\x01\n" +
 	"\x11createUserRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
-	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x1e\n" +
-	"\x04role\x18\x03 \x01(\x0e2\n" +
-	".auth.roleR\x04role\x12\x1a\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x1a\n" +
 	"\bnickname\x18\x04 \x01(\tR\bnickname\x12\x14\n" +
-	"\x05email\x18\x05 \x01(\tR\x05emailB;Z9github.com/Template7/protobuf/gen/proto/template7/user;v1b\x06proto3"
+	"\x05email\x18\x05 \x01(\tR\x05emailJ\x04\b\x03\x10\x04R\x04roleB;Z9github.com/Template7/protobuf/gen/proto/template7/user;v1b\x06proto3"
 
 var (
 	file_proto_template7_user_v1_proto_rawDescOnce sync.Once
@@ -216,12 +218,11 @@ var file_proto_template7_user_v1_proto_goTypes = []any{
 var file_proto_template7_user_v1_proto_depIdxs = []int32{
 	2, // 0: user.userInfoResponse.role:type_name -> auth.role
 	3, // 1: user.userInfoResponse.status:type_name -> auth.accountStatus
-	2, // 2: user.createUserRequest.role:type_name -> auth.role
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_proto_template7_user_v1_proto_init() }

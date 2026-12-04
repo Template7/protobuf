@@ -21,25 +21,35 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// A user's role, for RBAC. The backend stores and sends it by name (Casbin
+// policies, token claims, JSON), never by number: renaming a value breaks
+// stored policies.
 type Role int32
 
 const (
-	Role_admin    Role = 0
+	// No role. The zero value, so an unset role grants nothing.
+	Role_none Role = 0
+	// Reserved for a future staff role; it has no permissions yet.
 	Role_operator Role = 1
-	Role_user     Role = 2
+	// A wallet owner: every authenticated /api/v1 route.
+	Role_user Role = 2
+	// The one owner account, made by `backend create-admin`: every route.
+	Role_admin Role = 3
 )
 
 // Enum value maps for Role.
 var (
 	Role_name = map[int32]string{
-		0: "admin",
+		0: "none",
 		1: "operator",
 		2: "user",
+		3: "admin",
 	}
 	Role_value = map[string]int32{
-		"admin":    0,
+		"none":     0,
 		"operator": 1,
 		"user":     2,
+		"admin":    3,
 	}
 )
 
@@ -70,12 +80,17 @@ func (Role) EnumDescriptor() ([]byte, []int) {
 	return file_proto_template7_auth_v1_proto_rawDescGZIP(), []int{0}
 }
 
+// The state of an account. Stored BY NUMBER (users.status, and the status
+// claim of access tokens): never renumber a value.
 type AccountStatus int32
 
 const (
-	AccountStatus_blocked     AccountStatus = 0
+	// Refused at login and on every request. The zero value.
+	AccountStatus_blocked AccountStatus = 0
+	// Created but not activated yet: may read its own profile and wallets.
 	AccountStatus_initialized AccountStatus = 1
-	AccountStatus_activated   AccountStatus = 2
+	// Fully usable.
+	AccountStatus_activated AccountStatus = 2
 )
 
 // Enum value maps for AccountStatus.
@@ -123,11 +138,12 @@ var File_proto_template7_auth_v1_proto protoreflect.FileDescriptor
 
 const file_proto_template7_auth_v1_proto_rawDesc = "" +
 	"\n" +
-	"\x1dproto/template7/auth/v1.proto\x12\x04auth*)\n" +
-	"\x04role\x12\t\n" +
-	"\x05admin\x10\x00\x12\f\n" +
+	"\x1dproto/template7/auth/v1.proto\x12\x04auth*3\n" +
+	"\x04role\x12\b\n" +
+	"\x04none\x10\x00\x12\f\n" +
 	"\boperator\x10\x01\x12\b\n" +
-	"\x04user\x10\x02*<\n" +
+	"\x04user\x10\x02\x12\t\n" +
+	"\x05admin\x10\x03*<\n" +
 	"\raccountStatus\x12\v\n" +
 	"\ablocked\x10\x00\x12\x0f\n" +
 	"\vinitialized\x10\x01\x12\r\n" +

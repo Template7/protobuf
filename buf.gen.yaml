@@ -1,7 +1,8 @@
 version: v2
 clean: true
 plugins:
-  # keep the version in sync with google.golang.org/protobuf in go.mod
+  # keep the version in sync with google.golang.org/protobuf in go.mod (Dependabot
+  # bumps go.mod only: update this line in the same pull request)
   - local: ["go", "run", "google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12"]
     out: gen
     opt: paths=source_relative

@@ -6,18 +6,33 @@ import "proto/template7/auth/v1.proto";
 
 option go_package = "github.com/Template7/protobuf/gen/proto/template7/user;v1";
 
+// A user's profile, as the backend's user service returns it.
 message userInfoResponse {
+  // The user's id (a UUID).
   string userId = 1;
+  // The user's role.
   auth.role role = 2;
+  // The account's state.
   auth.accountStatus status = 3;
+  // The display name the user chose; may be empty.
   string nickname = 4;
+  // The user's email address; may be empty.
   string email = 5;
 }
 
+// A new user account. It always gets the user role: the one admin is made by
+// `backend create-admin`, never through the API.
 message createUserRequest {
+  // role was here; new users always get the user role.
+  reserved 3;
+  reserved "role";
+
+  // Unique login name, 3 to 64 characters.
   string username = 1;
+  // Plain-text password, 8 to 72 bytes; the backend stores only a hash.
   string password = 2;
-  auth.role role = 3;
+  // Optional display name, up to 64 characters.
   string nickname = 4;
+  // Optional email address, up to 128 characters.
   string email = 5;
 }

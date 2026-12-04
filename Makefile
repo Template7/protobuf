@@ -10,12 +10,12 @@ generate:
 
 lint:
 	$(BUF) build
+	$(BUF) lint
 	$(BUF) format --diff --exit-code
 
 # compare with main on GitHub: field and enum numbers, and names, must not change
-# (main before v0.2.0 still holds google/api files buf can't build; they're skipped)
 breaking:
-	$(BUF) breaking --against 'https://github.com/Template7/protobuf.git#branch=main' --exclude-path proto/google
+	$(BUF) breaking --against 'https://github.com/Template7/protobuf.git#branch=main'
 
 # everything CI runs
 check: lint breaking

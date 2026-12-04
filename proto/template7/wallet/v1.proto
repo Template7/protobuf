@@ -4,38 +4,66 @@ package wallet;
 
 option go_package = "github.com/Template7/protobuf/gen/proto/template7/wallet;v1";
 
+// A user's wallet and what it holds.
 message wallet {
+  // The wallet's id (a UUID).
   string id = 1;
+  // One entry per currency the wallet has held.
   repeated balance balances = 2;
 }
 
+// How much of one currency a wallet holds.
 message balance {
+  // The currency.
   currency currency = 1;
+  // A decimal amount, such as "12.5".
   string amount = 2;
 }
 
+// One change to a wallet's balance.
 message balanceHistory {
+  // The entry's id (a snowflake id); later entries have larger ids.
   uint64 id = 1;
+  // What changed the balance.
   direction direction = 2;
+  // The currency that changed.
   currency currency = 3;
+  // The amount moved, a positive decimal.
   string amount = 4;
+  // The balance before the change, a decimal.
   string balanceBefore = 5;
+  // The balance after the change, a decimal.
   string balanceAfter = 6;
+  // When it happened, in unix milliseconds.
   int64 timestamp = 7;
+  // A free-text note from whoever made the change; may be empty.
   string note = 8;
 }
 
+// The currencies a wallet can hold. Stored and sent by name ("usd"): never
+// rename a value.
 enum currency {
+  // New Taiwan dollar.
   ntd = 0;
+  // US dollar.
   usd = 1;
+  // Japanese yen.
   jpy = 2;
+  // Chinese yuan.
   cny = 3;
 }
 
+// What changed a balance. Stored and sent by name ("deposit"): never rename a
+// value.
 enum direction {
+  // Not set; no history entry has it.
   unknown = 0;
+  // Money put in (an admin deposit, or an approved deposit request).
   deposit = 1;
+  // Money taken out (an approved withdraw request).
   withdraw = 2;
+  // Money received from another wallet.
   transferIn = 3;
+  // Money sent to another wallet.
   transferOut = 4;
 }
