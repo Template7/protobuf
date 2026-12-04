@@ -1,0 +1,8 @@
+version: v2
+modules:
+  - path: .
+breaking:
+  # what is stored or sent: field and enum numbers, and the names JSON and
+  # the backend's RBAC policies use. Removing an unused message is fine.
+  use:
+    - WIRE_JSON

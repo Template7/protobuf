@@ -15,18 +15,3 @@ enum accountStatus {
   initialized = 1;
   activated = 2;
 }
-
-message tokenClaims {
-  string userId = 1;
-  role role = 2;
-  accountStatus status = 3;
-}
-
-message loginRequest {
-  string username = 1; // username
-  string password = 2; // password
-}
-
-message loginResponse {
-  string token = 1;
-}

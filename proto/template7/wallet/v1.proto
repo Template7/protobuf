@@ -14,33 +14,6 @@ message balance {
   string amount = 2;
 }
 
-message depositRequest {
-  currency currency = 1;
-  uint32 amount = 2;
-}
-
-message withdrawRequest {
-  currency currency = 1;
-  uint32 amount = 2;
-}
-
-message transferRequest {
-  string fromWalletId = 1;
-  string toWalletId = 2;
-  currency currency = 3;
-  uint32 amount = 4;
-}
-
-message currencyBalanceHistory {
-  uint64 id = 1;
-  direction direction = 2;
-  string amount = 3;
-  string balanceBefore = 4;
-  string balanceAfter = 5;
-  int64 timestamp = 6;
-  string note = 7;
-}
-
 message balanceHistory {
   uint64 id = 1;
   direction direction = 2;
@@ -57,15 +30,6 @@ enum currency {
   usd = 1;
   jpy = 2;
   cny = 3;
-}
-
-enum unit {
-  one = 0;
-  cent = 1;
-  milli = 2;
-  micro = 3;
-  nano = 4;
-  pico = 5;
 }
 
 enum direction {

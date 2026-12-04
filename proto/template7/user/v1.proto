@@ -3,13 +3,8 @@ syntax = "proto3";
 package user;
 
 import "proto/template7/auth/v1.proto";
-import "proto/template7/wallet/v1.proto";
 
 option go_package = "github.com/Template7/protobuf/gen/proto/template7/user;v1";
-
-message getUserWalletResponse {
-  repeated wallet.wallet wallets = 1;
-}
 
 message userInfoResponse {
   string userId = 1;
@@ -17,10 +12,6 @@ message userInfoResponse {
   auth.accountStatus status = 3;
   string nickname = 4;
   string email = 5;
-}
-
-message updateUserInfoRequest {
-  string nickname = 1;
 }
 
 message createUserRequest {
