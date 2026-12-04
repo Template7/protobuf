@@ -1,6 +1,12 @@
 version: v2
 modules:
   - path: .
+lint:
+  # every message, field and enum value has a comment (the generated Go code
+  # carries it). The naming rules of buf's standard set are not used: the
+  # names are stored as text, so renaming is not an option.
+  use:
+    - COMMENTS
 breaking:
   # what is stored or sent: field and enum numbers, and the names JSON and
   # the backend's RBAC policies use. Removing an unused message is fine.

@@ -21,12 +21,18 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// The currencies a wallet can hold. Stored and sent by name ("usd"): never
+// rename a value.
 type Currency int32
 
 const (
+	// New Taiwan dollar.
 	Currency_ntd Currency = 0
+	// US dollar.
 	Currency_usd Currency = 1
+	// Japanese yen.
 	Currency_jpy Currency = 2
+	// Chinese yuan.
 	Currency_cny Currency = 3
 )
 
@@ -73,13 +79,20 @@ func (Currency) EnumDescriptor() ([]byte, []int) {
 	return file_proto_template7_wallet_v1_proto_rawDescGZIP(), []int{0}
 }
 
+// What changed a balance. Stored and sent by name ("deposit"): never rename a
+// value.
 type Direction int32
 
 const (
-	Direction_unknown     Direction = 0
-	Direction_deposit     Direction = 1
-	Direction_withdraw    Direction = 2
-	Direction_transferIn  Direction = 3
+	// Not set; no history entry has it.
+	Direction_unknown Direction = 0
+	// Money put in (an admin deposit, or an approved deposit request).
+	Direction_deposit Direction = 1
+	// Money taken out (an approved withdraw request).
+	Direction_withdraw Direction = 2
+	// Money received from another wallet.
+	Direction_transferIn Direction = 3
+	// Money sent to another wallet.
 	Direction_transferOut Direction = 4
 )
 
@@ -128,10 +141,13 @@ func (Direction) EnumDescriptor() ([]byte, []int) {
 	return file_proto_template7_wallet_v1_proto_rawDescGZIP(), []int{1}
 }
 
+// A user's wallet and what it holds.
 type Wallet struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Balances      []*Balance             `protobuf:"bytes,2,rep,name=balances,proto3" json:"balances,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The wallet's id (a UUID).
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// One entry per currency the wallet has held.
+	Balances      []*Balance `protobuf:"bytes,2,rep,name=balances,proto3" json:"balances,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -180,10 +196,13 @@ func (x *Wallet) GetBalances() []*Balance {
 	return nil
 }
 
+// How much of one currency a wallet holds.
 type Balance struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Currency      Currency               `protobuf:"varint,1,opt,name=currency,proto3,enum=wallet.Currency" json:"currency,omitempty"`
-	Amount        string                 `protobuf:"bytes,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The currency.
+	Currency Currency `protobuf:"varint,1,opt,name=currency,proto3,enum=wallet.Currency" json:"currency,omitempty"`
+	// A decimal amount, such as "12.5".
+	Amount        string `protobuf:"bytes,2,opt,name=amount,proto3" json:"amount,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -232,16 +251,25 @@ func (x *Balance) GetAmount() string {
 	return ""
 }
 
+// One change to a wallet's balance.
 type BalanceHistory struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Direction     Direction              `protobuf:"varint,2,opt,name=direction,proto3,enum=wallet.Direction" json:"direction,omitempty"`
-	Currency      Currency               `protobuf:"varint,3,opt,name=currency,proto3,enum=wallet.Currency" json:"currency,omitempty"`
-	Amount        string                 `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
-	BalanceBefore string                 `protobuf:"bytes,5,opt,name=balanceBefore,proto3" json:"balanceBefore,omitempty"`
-	BalanceAfter  string                 `protobuf:"bytes,6,opt,name=balanceAfter,proto3" json:"balanceAfter,omitempty"`
-	Timestamp     int64                  `protobuf:"varint,7,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	Note          string                 `protobuf:"bytes,8,opt,name=note,proto3" json:"note,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The entry's id (a snowflake id); later entries have larger ids.
+	Id uint64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	// What changed the balance.
+	Direction Direction `protobuf:"varint,2,opt,name=direction,proto3,enum=wallet.Direction" json:"direction,omitempty"`
+	// The currency that changed.
+	Currency Currency `protobuf:"varint,3,opt,name=currency,proto3,enum=wallet.Currency" json:"currency,omitempty"`
+	// The amount moved, a positive decimal.
+	Amount string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	// The balance before the change, a decimal.
+	BalanceBefore string `protobuf:"bytes,5,opt,name=balanceBefore,proto3" json:"balanceBefore,omitempty"`
+	// The balance after the change, a decimal.
+	BalanceAfter string `protobuf:"bytes,6,opt,name=balanceAfter,proto3" json:"balanceAfter,omitempty"`
+	// When it happened, in unix milliseconds.
+	Timestamp int64 `protobuf:"varint,7,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	// A free-text note from whoever made the change; may be empty.
+	Note          string `protobuf:"bytes,8,opt,name=note,proto3" json:"note,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

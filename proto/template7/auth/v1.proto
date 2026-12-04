@@ -4,14 +4,27 @@ package auth;
 
 option go_package = "github.com/Template7/protobuf/gen/proto/template7/auth;v1";
 
+// A user's role, for RBAC. The backend stores and sends it by name (Casbin
+// policies, token claims, JSON), never by number: renaming a value breaks
+// stored policies.
 enum role {
-  admin = 0;
+  // No role. The zero value, so an unset role grants nothing.
+  none = 0;
+  // Reserved for a future staff role; it has no permissions yet.
   operator = 1;
+  // A wallet owner: every authenticated /api/v1 route.
   user = 2;
+  // The one owner account, made by `backend create-admin`: every route.
+  admin = 3;
 }
 
+// The state of an account. Stored BY NUMBER (users.status, and the status
+// claim of access tokens): never renumber a value.
 enum accountStatus {
+  // Refused at login and on every request. The zero value.
   blocked = 0;
+  // Created but not activated yet: may read its own profile and wallets.
   initialized = 1;
+  // Fully usable.
   activated = 2;
 }
