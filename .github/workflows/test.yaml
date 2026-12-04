@@ -34,9 +34,9 @@ jobs:
             exit 1
           }
 
+      - name: Build
+        run: go build ./... && go vet ./...
+
       - name: No breaking change against main (field and enum numbers, names)
         if: github.event_name == 'pull_request'
         run: make breaking
-
-      - name: Build
-        run: go build ./... && go vet ./...
