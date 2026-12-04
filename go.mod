@@ -1,5 +1,5 @@
 module github.com/Template7/protobuf
 
-go 1.21.1
+go 1.26.0
 
-require google.golang.org/protobuf v1.31.0
+require google.golang.org/protobuf v1.36.12
